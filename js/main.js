@@ -259,7 +259,8 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") lightbox.hid
 // no computador e no celular. Os quadros são PNGs brancos usados como "máscara" (classe .tint
 // no CSS), assim a cor pode mudar: branco normalmente, laranja do site com o mouse em cima.
 // Quem pede "reduzir movimento" no sistema vê só o quadro 1, parado.
-const FRAME_MS = 120;
+const FRAME_MS = 120;   // tempo de cada quadro, em milissegundos
+const HOVER_SPEED = 2;  // quantas vezes mais rápido com o mouse em cima
 const reduceMotionPref = matchMedia("(prefers-reduced-motion: reduce)");
 function animateFrames(image, frames) {
   frames.forEach(src => { new Image().src = src; }); // pré-carrega para não piscar
@@ -272,11 +273,16 @@ function animateFrames(image, frames) {
   const urls = frames.map(src => `url("${new URL(src, location.href).href}")`);
   const show = () => tint.style.setProperty("--frame", urls[frame]);
   show();
-  setInterval(() => {
-    if (reduceMotionPref.matches) { frame = 0; show(); return; }
-    frame = (frame + 1) % frames.length;
+  // Com o mouse em cima (ou foco pelo teclado) a animação fica 2x mais rápida.
+  const trigger = tint.closest("a") || tint;
+  const fast = () => trigger.matches(":hover, :focus-visible");
+  const tick = () => {
+    if (reduceMotionPref.matches) frame = 0;
+    else frame = (frame + 1) % frames.length;
     show();
-  }, FRAME_MS);
+    setTimeout(tick, fast() ? FRAME_MS / HOVER_SPEED : FRAME_MS);
+  };
+  setTimeout(tick, FRAME_MS);
 }
 const logo = document.getElementById("logo");
 animateFrames(logo, [1, 2, 3, 4].map(n => `images/logo/garcia-${n}.png`));
