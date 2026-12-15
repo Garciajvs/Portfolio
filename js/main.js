@@ -255,9 +255,11 @@ view.addEventListener("click", e => {
 lightbox.addEventListener("click", () => (lightbox.hidden = true));
 document.addEventListener("keydown", e => { if (e.key === "Escape") lightbox.hidden = true; });
 
-// Animação quadro a quadro no hover (logo e ícones das redes sociais):
-// parado no quadro 1; com o mouse em cima, repete os quadros; ao sair, volta ao quadro 1.
+// Animação quadro a quadro (logo e ícones das redes sociais):
+// - No computador: parado no quadro 1; com o mouse em cima, repete os quadros; ao sair, volta ao quadro 1.
+// - No celular/tablet (telas de toque, sem hover): fica animando o tempo todo, sem parar.
 const FRAME_MS = 120;
+const noHover = matchMedia("(hover: none)");
 function animateOnHover(trigger, image, frames) {
   frames.forEach(src => { new Image().src = src; }); // pré-carrega para não piscar
   let timer = null, frame = 0;
@@ -265,11 +267,17 @@ function animateOnHover(trigger, image, frames) {
     if (timer) return;
     timer = setInterval(() => { frame = (frame + 1) % frames.length; image.src = frames[frame]; }, FRAME_MS);
   };
-  const stop = () => { clearInterval(timer); timer = null; frame = 0; image.src = frames[0]; };
+  const stop = () => {
+    if (noHover.matches) return; // no celular nunca para
+    clearInterval(timer); timer = null; frame = 0; image.src = frames[0];
+  };
   trigger.addEventListener("mouseenter", start);
   trigger.addEventListener("mouseleave", stop);
   trigger.addEventListener("focus", start);
   trigger.addEventListener("blur", stop);
+  const update = () => (noHover.matches ? start() : stop());
+  update();
+  noHover.addEventListener("change", update);
 }
 const logo = document.getElementById("logo");
 animateOnHover(logo.closest(".mark"), logo, [1, 2, 3, 4].map(n => `images/logo/garcia-${n}.png`));
