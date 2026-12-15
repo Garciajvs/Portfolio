@@ -1,0 +1,41 @@
+# Envio automático para a HostGator.
+# Toda vez que uma mudança chega ao ramo "main" no GitHub, este fluxo envia por FTP
+# só os arquivos que mudaram para a pasta do site na HostGator.
+# Os dados de acesso ficam guardados nos "secrets" do repositório (nunca aqui no código):
+#   FTP_SERVER   = endereço do FTP (ex.: ftp.artistgarcia.com)
+#   FTP_USERNAME = usuário da conta FTP criada no cPanel
+#   FTP_PASSWORD = senha dessa conta FTP
+name: Publicar na HostGator
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # permite rodar na mão pela aba "Actions" do GitHub
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar os arquivos do site
+        uses: actions/checkout@v4
+
+      # Troca o número de versão do CSS/JS (o "?v=") pelo código desta atualização,
+      # para os navegadores sempre buscarem os arquivos novos depois de cada envio.
+      - name: Atualizar a versão dos arquivos
+        run: sed -i -E "s/\?v=[0-9a-zA-Z]+/?v=${GITHUB_SHA::8}/g" index.html
+
+      - name: Enviar para a HostGator por FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: loose
+          # A conta FTP é criada já apontando para a pasta public_html, então "./" é a pasta do site.
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            serve.ps1
