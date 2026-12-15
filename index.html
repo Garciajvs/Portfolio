@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>João Victor Garcia · Concept Art & Illustration</title>
+<meta name="description" content="Concept art and illustration portfolio for video games by João Victor Garcia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=202612151709">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#portfolio" data-i18n-label="logoLabel" aria-label="João Victor Garcia, portfolio"><img id="logo" src="images/logo/garcia-1.png" alt="Garcia"></a>
+  <nav class="nav">
+    <a href="#portfolio" data-nav="home" data-i18n="navPortfolio">Portfolio</a>
+    <a href="#about" data-nav="about" data-i18n="navAbout">About</a>
+    <a href="#contact" data-nav="contact" data-i18n="navContact">Contact me</a>
+  </nav>
+  <div class="lang" role="group" data-i18n-label="langLabel" aria-label="Language">
+    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    <span aria-hidden="true">/</span>
+    <button type="button" data-lang="pt" lang="pt-BR" aria-label="Português (Brasil)">PT</button>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<footer class="foot">
+  <span>© <span id="year"></span> João Victor Garcia</span>
+  <nav class="links">
+    <a href="mailto:jvsgarcia.art@gmail.com">jvsgarcia.art@gmail.com</a>
+    <span class="social" id="social"></span>
+  </nav>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+
+<!-- O "?v=" é a versão: ao publicar uma atualização, mude o número para os navegadores baixarem os arquivos novos. -->
+<script src="js/i18n.js?v=202612151709"></script>
+<script src="js/projects.js?v=202612151709"></script>
+<script src="js/main.js?v=202612151709"></script>
+</body>
+</html>

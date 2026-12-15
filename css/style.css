@@ -1,0 +1,331 @@
+:root {
+  --bg: #121212;
+  --surface: #1c1c1c;
+  --line: #2a2a2a;
+  --text: #ecebe8;
+  --muted: #9a9a9a;
+  --accent: #f0531f;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Inter", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.7 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+img { display: block; max-width: 100%; }
+
+/* Cabeçalho: logo e menu centralizados, como na referência */
+.top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 24px clamp(40px, 7vw, 110px);
+  padding: clamp(36px, 6vw, 64px) clamp(20px, 4vw, 48px) clamp(32px, 5vw, 56px);
+  font: 700 1.15rem var(--display);
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.top { position: relative; }
+/* Seletor de idioma no canto superior direito */
+.lang {
+  position: absolute; top: clamp(16px, 2.5vw, 28px); right: clamp(16px, 3vw, 40px);
+  display: flex; align-items: center; gap: 6px;
+  color: #555; font: 700 1rem var(--display); letter-spacing: .1em;
+}
+.lang button {
+  padding: 4px 2px; background: none; border: 0; cursor: pointer;
+  color: var(--muted); font: inherit; letter-spacing: inherit; transition: color .2s;
+}
+.lang button:hover { color: var(--text); }
+.lang button[aria-pressed="true"] { color: var(--accent); }
+.mark { display: block; line-height: 0; }
+.mark img { height: 110px; width: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px clamp(24px, 4vw, 56px); }
+.nav a { color: var(--muted); transition: color .2s; }
+.nav a:hover { color: var(--text); }
+.nav a.on { color: var(--accent); }
+
+main { padding: 0 clamp(12px, 2vw, 32px); min-height: 60vh; }
+
+/* Filtros do portfólio (All / Concept Art / Illustration), logo abaixo do menu */
+.filters {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px clamp(20px, 3vw, 40px);
+  margin: calc(-1 * clamp(8px, 2vw, 24px)) 0 clamp(24px, 3vw, 36px);
+  font: 600 .9rem var(--display); letter-spacing: .14em; text-transform: uppercase;
+}
+.filters a { padding: 4px 0; color: #6f6f6f; transition: color .2s; }
+.filters a:hover, .filters a.on { color: var(--text); }
+
+/* Grade: linhas da mesma altura, cada imagem com a própria proporção */
+.grid {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: clamp(10px, 1.2vw, 18px);
+  padding-bottom: 80px;
+}
+.card {
+  position: relative; flex: 0 0 auto; overflow: hidden; isolation: isolate;
+  clip-path: inset(0); /* corta tudo que passar da borda, mesmo durante animações */
+  height: clamp(220px, 22vw, 340px);
+  background: var(--surface);
+}
+/* Escurecimento no hover: leve em cima e mais forte embaixo, onde fica o texto, com um degradê
+   suave. É feito na própria imagem (uma máscara que a deixa transparente sobre o fundo preto),
+   e não numa camada por cima: com a camada separada, durante a animação de entrada sobrava uma
+   faixa clara de imagem sem escurecer na borda de baixo.
+   Os números abaixo são quanto da imagem aparece em cada altura (1 = toda; .15 = bem escura). */
+@property --shade-0   { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --shade-40  { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --shade-75  { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --shade-100 { syntax: "<number>"; inherits: false; initial-value: 1; }
+.card img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover;
+  --shade-0: 1; --shade-40: 1; --shade-75: 1; --shade-100: 1;
+  -webkit-mask-image: linear-gradient(to bottom,
+    rgba(0, 0, 0, var(--shade-0)) 0%, rgba(0, 0, 0, var(--shade-40)) 40%,
+    rgba(0, 0, 0, var(--shade-75)) 75%, rgba(0, 0, 0, var(--shade-100)) 100%);
+  mask-image: linear-gradient(to bottom,
+    rgba(0, 0, 0, var(--shade-0)) 0%, rgba(0, 0, 0, var(--shade-40)) 40%,
+    rgba(0, 0, 0, var(--shade-75)) 75%, rgba(0, 0, 0, var(--shade-100)) 100%);
+  transition: transform .6s ease, --shade-0 .3s, --shade-40 .3s, --shade-75 .3s, --shade-100 .3s;
+}
+.card:hover, .card:focus-visible { background: #000; }
+.card:hover img, .card:focus-visible img {
+  --shade-0: .82; --shade-40: .72; --shade-75: .38; --shade-100: .15;
+}
+/* O leve zoom da imagem espera o card terminar de aparecer (classe "ready", colocada pelo
+   main.js); se o mouse já estiver em cima, ele entra suave quando a animação acaba. */
+.card.ready:hover img { transform: scale(1.04); }
+.card .info { z-index: 2; }
+.card .info {
+  position: absolute; inset: auto 0 0 0; padding: 20px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .9), 0 2px 10px rgba(0, 0, 0, .6);
+  opacity: 0; transform: translateY(8px); transition: .3s;
+}
+.card:hover .info, .card:focus-visible .info { opacity: 1; transform: none; }
+.card h2 {
+  margin: 0; font: 800 1.6rem/1 var(--display);
+  text-transform: uppercase; color: var(--text);
+}
+.card span { color: var(--accent); font: 600 1rem var(--display); letter-spacing: .05em; text-transform: uppercase; }
+@media (hover: none) {
+  .card .info { opacity: 1; transform: none; background: linear-gradient(transparent, rgba(0,0,0,.8)); }
+}
+
+/* Imagem ausente */
+.missing {
+  display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9;
+  background: repeating-linear-gradient(45deg, #1a1a1a 0 12px, #1e1e1e 12px 24px);
+  color: var(--muted); font: 600 .95rem var(--display); letter-spacing: .05em; text-transform: uppercase;
+  text-align: center; padding: 20px;
+}
+.card .missing { position: absolute; inset: 0; aspect-ratio: auto; }
+
+/* Página do projeto */
+.project { max-width: 1200px; margin: 0 auto; padding: 32px 0 80px; }
+.back {
+  display: inline-block; margin-bottom: 24px;
+  color: var(--muted); font: 600 1.05rem var(--display);
+  letter-spacing: .06em; text-transform: uppercase;
+}
+.back:hover { color: var(--accent); }
+.project h1 {
+  margin: 0; font: 800 clamp(2.4rem, 6vw, 4.4rem)/1 var(--display);
+  text-transform: uppercase;
+}
+.kicker { margin: 6px 0 32px; color: var(--accent); font: 600 1.15rem var(--display); letter-spacing: .05em; text-transform: uppercase; }
+.lead { max-width: 64ch; margin: 0 0 48px; color: #cfcdc8; font-size: 1.05rem; }
+figure { margin: 0 0 48px; }
+figure img { width: 100%; height: auto; background: var(--surface); cursor: zoom-in; }
+figure video { display: block; width: 100%; height: auto; background: var(--surface); }
+figure.narrow img { max-width: 860px; }
+/* "fit": a imagem inteira cabe na altura da tela, centralizada (usado nos esboços altos). */
+figure.fit img {
+  display: block; width: auto; max-width: 100%; height: auto;
+  max-height: calc(100vh - 64px); margin: 0 auto;
+}
+figcaption { max-width: 64ch; margin-top: 12px; color: var(--muted); font-size: .95rem; }
+.section-title {
+  margin: 72px 0 28px; padding-top: 24px; border-top: 1px solid var(--line);
+  font: 800 1.9rem var(--display); text-transform: uppercase; letter-spacing: .02em;
+}
+/* Outros projetos no fim da página do projeto */
+.more { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--line); }
+.more h2 {
+  margin: 0 0 20px; color: var(--muted);
+  font: 700 1.05rem var(--display); letter-spacing: .12em; text-transform: uppercase;
+}
+/* 6 miniaturas dividindo a largura toda, sem sobrar espaço à direita. */
+.more-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.more-card { display: grid; gap: 10px; }
+.more-card img, .more-card .missing {
+  width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+  border-radius: 10px; background: var(--surface);
+  transition: transform .3s ease, filter .3s;
+}
+.more-card span {
+  color: var(--muted); font: 700 1rem/1.2 var(--display);
+  letter-spacing: .04em; text-transform: uppercase; transition: color .2s;
+}
+.more-card:hover img { transform: translateY(-4px); filter: brightness(1.1); }
+.more-card:hover span { color: var(--accent); }
+/* Celular em pé: 3 miniaturas menores por linha. */
+@media (max-width: 640px) {
+  .more-grid { grid-template-columns: repeat(3, 1fr); gap: 12px 10px; }
+  .more-card { gap: 6px; }
+  .more-card img, .more-card .missing { border-radius: 8px; }
+  .more-card span { font-size: .72rem; line-height: 1.25; }
+}
+/* Celular deitado (tela larga e baixa): miniaturas menores também. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .more-grid { gap: 12px; }
+  .more-card span { font-size: .75rem; }
+}
+
+/* Sobre */
+.about { max-width: 720px; padding: 56px 0 96px; }
+.about h1 { margin: 0 0 24px; font: 800 clamp(2.6rem, 7vw, 4.6rem)/1 var(--display); text-transform: uppercase; }
+.about p { color: #cfcdc8; font-size: 1.05rem; }
+.about a { color: var(--accent); }
+
+/* About com foto: texto à esquerda, foto à direita; no celular a foto vai para baixo do texto */
+.about-photo {
+  max-width: 1000px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr minmax(220px, 400px);
+  gap: clamp(28px, 5vw, 64px); align-items: center;
+}
+.portrait { width: 100%; height: auto; background: var(--surface); border-radius: 12px; }
+@media (max-width: 720px) {
+  .about-photo { grid-template-columns: 1fr; }
+  .portrait { max-width: 360px; }
+}
+
+/* Contato */
+.contact-list { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.contact-list li {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px;
+  padding: 18px 0; border-bottom: 1px solid var(--line);
+}
+.contact-list span {
+  min-width: 120px; color: var(--muted);
+  font: 600 1rem var(--display); letter-spacing: .12em; text-transform: uppercase;
+}
+.contact-list a { font: 700 clamp(1.3rem, 3vw, 1.8rem) var(--display); letter-spacing: .02em; color: var(--text); }
+.contact-list a:hover { color: var(--accent); }
+
+/* Página de contato: textos à esquerda, formulário à direita; empilha no celular */
+.contact-page {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px); align-items: start;
+  max-width: 1240px; margin: 0 auto; padding-bottom: 96px;
+}
+.contact-page .about { padding-bottom: 0; max-width: none; }
+.contact-form { display: grid; gap: 18px; padding-top: 56px; }
+.contact-form label {
+  display: grid; gap: 8px;
+  color: var(--muted); font: 600 .95rem var(--display); letter-spacing: .12em; text-transform: uppercase;
+}
+.contact-form input, .contact-form textarea {
+  width: 100%; padding: 14px 16px;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--line); border-radius: 8px;
+  font: 400 1rem/1.5 var(--body); letter-spacing: normal; text-transform: none;
+  transition: border-color .2s;
+}
+.contact-form textarea { resize: vertical; min-height: 160px; }
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); }
+.contact-form button {
+  justify-self: start; padding: 14px 32px;
+  background: var(--accent); color: #111; border: 0; border-radius: 8px; cursor: pointer;
+  font: 700 1.15rem var(--display); letter-spacing: .1em; text-transform: uppercase;
+  transition: filter .2s, transform .2s;
+}
+.contact-form button:hover { filter: brightness(1.1); }
+.contact-form button:active { transform: translateY(1px); }
+.contact-form button:disabled { opacity: .6; cursor: wait; }
+.contact-form .hp { position: absolute; left: -9999px; }
+.form-status { margin: 0; min-height: 1.5em; color: var(--muted); font-size: .95rem; }
+.form-status.ok { color: #7bd88f; }
+.form-status.error { color: #ff7a6b; }
+@media (max-width: 860px) {
+  .contact-page { grid-template-columns: 1fr; }
+  .contact-form { padding-top: 0; }
+}
+
+/* Rodapé */
+.foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px;
+  padding: 28px clamp(20px, 4vw, 48px) 40px;
+  border-top: 1px solid var(--line);
+  color: var(--muted); font: 600 1rem var(--display); letter-spacing: .04em;
+}
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; }
+/* Ícones das redes sociais: animam quadro a quadro e crescem um pouco no hover */
+.social { display: flex; align-items: center; gap: 14px; }
+/* O aumento muda o tamanho real da imagem (não usa zoom/transform), então o navegador
+   redesenha o ícone a partir do arquivo original e ele continua nítido. */
+.social-icon { display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; line-height: 0; }
+.social-icon img { width: 46px; height: 46px; transition: width .25s cubic-bezier(.22, 1.35, .36, 1), height .25s cubic-bezier(.22, 1.35, .36, 1); }
+.social-icon:hover img, .social-icon:focus-visible img { width: 54px; height: 54px; }
+.links a { color: var(--text); }
+.links a:hover { color: var(--accent); }
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px; background: rgba(10, 10, 10, .96); cursor: zoom-out;
+}
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+@media (max-width: 640px) {
+  .top { flex-direction: column; gap: 18px; }
+  .mark img { height: 84px; }
+  .grid { gap: 8px; }
+  .card { height: auto; width: calc(50% - 4px); }
+}
+
+/* Celular (em pé ou deitado): thumbnails sem título/subtítulo por cima e rodapé centralizado */
+@media (max-width: 640px), (orientation: landscape) and (max-height: 500px) {
+  .card .info { display: none; }
+  .foot { flex-direction: column; align-items: center; text-align: center; }
+  .links { flex-direction: column; justify-content: center; }
+}
+
+/* Animação de entrada: cada elemento aparece em sequência, de cima para baixo */
+/* Sobe de baixo e "encaixa" no lugar (efeito tetris), com fade junto.
+   O leve passar-do-ponto vem da curva de easing (o 1.35; maior = passa mais do ponto), numa única curva suave.
+   O movimento e o fade são animações separadas, cada uma com seu ritmo:
+   o fade é mais suave e gradual que o movimento, para a entrada ser bem perceptível. */
+@keyframes reveal-move {
+  from { transform: translateY(var(--rise, 70px)); }
+  to   { transform: none; }
+}
+@keyframes reveal-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.reveal { opacity: 0; }
+.reveal.in {
+  animation:
+    reveal-move 1.6s cubic-bezier(.34, 1.25, .5, 1) both,
+    reveal-fade 1.3s cubic-bezier(.2, 0, .4, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+/* Entrada ao abrir uma aba: percorre menos distância e é mais rápida que a do scroll. */
+.reveal.in.quick {
+  --rise: 28px;
+  animation-duration: 1s, .75s;
+}
+.reveal.in.instant { animation: none; opacity: 1; }
+.top .reveal { --rise: 24px; }
+@media (prefers-reduced-motion: reduce) { .reveal, .reveal.in { opacity: 1; animation: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
