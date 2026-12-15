@@ -45,6 +45,18 @@ img { display: block; max-width: 100%; }
 .lang button:hover { color: var(--text); }
 .lang button[aria-pressed="true"] { color: var(--accent); }
 .mark { display: block; line-height: 0; }
+/* Logo e ícones animados: o quadro atual (--frame, trocado pelo main.js) vira uma máscara
+   pintada com --tint. Branco normalmente; laranja do site no hover, com transição suave. */
+.tint { position: relative; display: inline-block; line-height: 0; --tint: #fff; }
+.tint > img { opacity: 0; }
+.tint::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-color: var(--tint); transition: background-color .25s ease;
+  -webkit-mask: var(--frame) center / contain no-repeat;
+  mask: var(--frame) center / contain no-repeat;
+}
+.mark:hover .tint, .mark:focus-visible .tint,
+.social-icon:hover .tint, .social-icon:focus-visible .tint { --tint: var(--accent); }
 .mark img { height: 110px; width: auto; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px clamp(24px, 4vw, 56px); }
