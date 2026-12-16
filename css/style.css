@@ -29,9 +29,23 @@ a, button, [role="button"], label, select, summary {
 }
 /* Campos de texto (formulário de contato) mantêm o cursor de digitação. */
 input, textarea { cursor: text; }
+/* Degradês leves no topo e no fundo da página: começam num tom mais escuro (--edge) e chegam
+   na cor do site ao longo de --fade (o do rodapé é o mesmo, invertido).
+   Para um degradê mais curto ou mais longo, mude --fade; para mais forte ou mais fraco, mude --edge. */
+:root {
+  --edge: #070707;
+  --fade: 420px;
+  --logo-h: 110px;
+  --top-pad: clamp(36px, 6vw, 64px);
+}
 body {
   margin: 0;
-  background: var(--bg);
+  background:
+    /* cada degradê ocupa no máximo metade da página, para os dois nunca se sobreporem */
+    linear-gradient(to bottom, var(--edge), var(--bg)) top / 100% min(var(--fade), 50%) no-repeat,
+    linear-gradient(to top, var(--edge), var(--bg)) bottom / 100% min(var(--fade), 50%) no-repeat,
+    var(--bg);
+  min-height: 100vh;
   color: var(--text);
   font: 400 16px/1.7 var(--body);
   -webkit-font-smoothing: antialiased;
@@ -44,7 +58,7 @@ img { display: block; max-width: 100%; }
 .top {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
   gap: 24px clamp(40px, 7vw, 110px);
-  padding: clamp(36px, 6vw, 64px) clamp(20px, 4vw, 48px) clamp(32px, 5vw, 56px);
+  padding: var(--top-pad) clamp(20px, 4vw, 48px) clamp(32px, 5vw, 56px);
   font: 700 1.15rem var(--display);
   letter-spacing: .12em; text-transform: uppercase;
 }
@@ -74,7 +88,7 @@ img { display: block; max-width: 100%; }
 }
 .mark:hover .tint, .mark:focus-visible .tint,
 .social-icon:hover .tint, .social-icon:focus-visible .tint { --tint: var(--accent); }
-.mark img { height: 110px; width: auto; }
+.mark img { height: var(--logo-h); width: auto; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px clamp(24px, 4vw, 56px); }
 .nav a { color: var(--muted); transition: color .2s; }
@@ -179,7 +193,7 @@ figure img {
   cursor: image-set(url("../images/cursor/zoom-in.png") 1x, url("../images/cursor/zoom-in@2x.png") 2x) 9 8, zoom-in;
 }
 figure video { display: block; width: 100%; height: auto; background: var(--surface); }
-figure.narrow img { max-width: 860px; }
+figure.narrow img, figure.narrow video { max-width: 860px; margin-inline: auto; } /* mais estreitas, centralizadas */
 /* "fit": a imagem inteira cabe na altura da tela, centralizada (usado nos esboços altos). */
 figure.fit img {
   display: block; width: auto; max-width: 100%; height: auto;
@@ -325,7 +339,7 @@ figcaption { max-width: 64ch; margin-top: 12px; color: var(--muted); font-size: 
 
 @media (max-width: 640px) {
   .top { flex-direction: column; gap: 18px; }
-  .mark img { height: 84px; }
+  :root { --logo-h: 84px; }
   .grid { gap: 8px; }
   .card { height: auto; width: calc(50% - 4px); }
 }
