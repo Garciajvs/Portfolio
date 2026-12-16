@@ -33,7 +33,8 @@ const PROJECTS = [
     title: "Thales, the Monster Hunter",
     subtitle: "Concept art",
     thumb: "images/thales/thumb.jpg",
-    final: "images/thales/hunter.jpg",
+    final: "images/thales/hunter-v2.jpg",
+    finalHD: "images/thales/hunter-hd.jpg",
     gallery: [
       {
         src: "images/thales/demon.jpg"
