@@ -12,6 +12,23 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+/* Cursor do site (desenho próprio, 22x22 px; versão @2x com 44 px). "1 1" é o ponto
+   que clica: a ponta da seta. "auto" é a reserva caso a imagem não carregue.
+   A segunda linha usa a versão @2x (48 px) em telas de alta resolução, para não ficar borrado;
+   navegadores que não entendem image-set ficam com a primeira linha.
+   As imagens dos projetos mantêm a lupa. */
+html {
+  cursor: url("../images/cursor/cursor.png") 1 1, auto;
+  cursor: image-set(url("../images/cursor/cursor.png") 1x, url("../images/cursor/cursor@2x.png") 2x) 1 1, auto;
+}
+/* Cursor de hover (luvinha, 24x23 px) em tudo que é clicável: links, thumbnails, botões.
+   "2 1" é a ponta do dedo. "pointer" (a mãozinha do sistema) é a reserva. */
+a, button, [role="button"], label, select, summary {
+  cursor: url("../images/cursor/hand.png") 2 1, pointer;
+  cursor: image-set(url("../images/cursor/hand.png") 1x, url("../images/cursor/hand@2x.png") 2x) 2 1, pointer;
+}
+/* Campos de texto (formulário de contato) mantêm o cursor de digitação. */
+input, textarea { cursor: text; }
 body {
   margin: 0;
   background: var(--bg);
@@ -39,7 +56,7 @@ img { display: block; max-width: 100%; }
   color: #555; font: 700 1rem var(--display); letter-spacing: .1em;
 }
 .lang button {
-  padding: 4px 2px; background: none; border: 0; cursor: pointer;
+  padding: 4px 2px; background: none; border: 0;
   color: var(--muted); font: inherit; letter-spacing: inherit; transition: color .2s;
 }
 .lang button:hover { color: var(--text); }
@@ -155,7 +172,12 @@ main { padding: 0 clamp(12px, 2vw, 32px); min-height: 60vh; }
 .kicker { margin: 6px 0 32px; color: var(--accent); font: 600 1.15rem var(--display); letter-spacing: .05em; text-transform: uppercase; }
 .lead { max-width: 64ch; margin: 0 0 48px; color: #cfcdc8; font-size: 1.05rem; }
 figure { margin: 0 0 48px; }
-figure img { width: 100%; height: auto; background: var(--surface); cursor: zoom-in; }
+/* Lupa de ampliar (desenho próprio, 22x21 px, como a seta; @2x com 44 px). "9 8" é o centro da lente. */
+figure img {
+  width: 100%; height: auto; background: var(--surface);
+  cursor: url("../images/cursor/zoom-in.png") 9 8, zoom-in;
+  cursor: image-set(url("../images/cursor/zoom-in.png") 1x, url("../images/cursor/zoom-in@2x.png") 2x) 9 8, zoom-in;
+}
 figure video { display: block; width: 100%; height: auto; background: var(--surface); }
 figure.narrow img { max-width: 860px; }
 /* "fit": a imagem inteira cabe na altura da tela, centralizada (usado nos esboços altos). */
@@ -255,7 +277,7 @@ figcaption { max-width: 64ch; margin-top: 12px; color: var(--muted); font-size: 
 .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); }
 .contact-form button {
   justify-self: start; padding: 14px 32px;
-  background: var(--accent); color: #111; border: 0; border-radius: 8px; cursor: pointer;
+  background: var(--accent); color: #111; border: 0; border-radius: 8px;
   font: 700 1.15rem var(--display); letter-spacing: .1em; text-transform: uppercase;
   transition: filter .2s, transform .2s;
 }
@@ -293,7 +315,10 @@ figcaption { max-width: 64ch; margin-top: 12px; color: var(--muted); font-size: 
 .lightbox {
   position: fixed; inset: 0; z-index: 50;
   display: flex; align-items: center; justify-content: center;
-  padding: 24px; background: rgba(10, 10, 10, .96); cursor: zoom-out;
+  padding: 24px; background: rgba(10, 10, 10, .96);
+  /* Lupa de fechar (desenho próprio, 22x21 px; @2x com 44 px). */
+  cursor: url("../images/cursor/zoom-out.png") 9 8, zoom-out;
+  cursor: image-set(url("../images/cursor/zoom-out.png") 1x, url("../images/cursor/zoom-out@2x.png") 2x) 9 8, zoom-out;
 }
 .lightbox[hidden] { display: none; }
 .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
