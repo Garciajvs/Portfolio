@@ -1,0 +1,26 @@
+RewriteEngine on
+
+# Link da bio: artistgarcia.com/linknabio redireciona para a página do olink
+# (regra que já existia na HostGator; mantida igual e antes das outras).
+RewriteCond %{HTTP_HOST} ^artistgarcia\.com$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.artistgarcia\.com$
+RewriteRule ^linknabio\/?(.*)$ "https\:\/\/olink\.ai\/artistgarcia\.com$1" [R=302,L]
+
+# Endereços sem "#": /about, /contact, /bjorn... não existem como arquivos de verdade,
+# então o servidor entrega o index.html e o próprio site mostra a página certa.
+Options -MultiViews
+RewriteBase /
+# Arquivos e pastas que existem (imagens, css, js...) são entregues normalmente.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+# Todo o resto vai para o site.
+RewriteRule ^ index.html [L]
+
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Defina o pacote “ea-php84” como a linguagem padrão de programação “PHP”.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php84___lsphp .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit

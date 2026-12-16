@@ -8,6 +8,8 @@
 //   size: "fit"  = Fit in view: menor, cabendo inteira na altura da tela (bom para esboços altos).
 //   size: "full" = Full size: ocupa a largura toda do projeto. É o padrão: sem a chave, a imagem fica "full".
 // Para a imagem principal, escreva finalSize: "fit" logo abaixo de final.
+// "finalHD" (opcional) = versão maior da imagem principal (até ~3600 px), carregada só ao abrir a
+// imagem ampliada, com mais detalhes. Ex.: finalHD: "images/bjorn/final-hd.jpg".
 // Filtros do portfólio: o projeto entra em "Concept Art" e/ou "Illustration" pelo subtítulo em inglês
 // (se tiver "concept" ou "illustration"). Para escolher na mão: category: "concept-art", "illustration"
 // ou ["concept-art", "illustration"].
@@ -19,6 +21,7 @@ const PROJECTS = [
     subtitle: "Concept art",
     thumb: "images/porcelain-doll/thumb.jpg",
     final: "images/porcelain-doll/owl-witch.jpg",
+    finalHD: "images/porcelain-doll/owl-witch-hd.jpg",
     gallery: [
       {
         src: "images/porcelain-doll/twin-sisters.jpg"
@@ -48,7 +51,8 @@ const PROJECTS = [
     title: "The Desert Drifter",
     subtitle: "Concept art",
     thumb: "images/desert-drifter/thumb.jpg",
-    final: "images/desert-drifter/final.jpg"
+    final: "images/desert-drifter/final.jpg",
+    finalHD: "images/desert-drifter/final-hd.jpg"
   },
   {
     id: "m-kty",
@@ -56,6 +60,7 @@ const PROJECTS = [
     subtitle: "Concept art",
     thumb: "images/m-kty/thumb.jpg",
     final: "images/m-kty/title-board.jpg",
+    finalHD: "images/m-kty/title-board-hd.jpg",
     gallery: [
       { src: "images/m-kty/robot-board.jpg" },
       { src: "images/m-kty/katya-board.jpg" },
@@ -72,6 +77,7 @@ const PROJECTS = [
     subtitle: "Concept art",
     thumb: "images/mel/thumb.jpg",
     final: "images/mel/final.jpg",
+    finalHD: "images/mel/final-hd.jpg",
     gallery: [
       {
         src: "images/mel/backview.jpg"
@@ -98,6 +104,7 @@ const PROJECTS = [
     subtitle: { en: "Splash illustration for SMITE", pt: "Ilustração splash para SMITE" },
     thumb: "images/thor/thumb.jpg",
     final: "images/thor/final.jpg",
+    finalHD: "images/thor/final-hd.jpg",
     process: [
       {
         src: "images/thor/sketches.jpg"
@@ -113,6 +120,7 @@ const PROJECTS = [
     subtitle: "Concept art",
     thumb: "images/bjorn/thumb.jpg",
     final: "images/bjorn/final.jpg",
+    finalHD: "images/bjorn/final-hd.jpg",
     process: [
       { src: "images/bjorn/sketch.jpg", size: "fit" },
       { src: "images/bjorn/lineart.jpg", size: "fit" },
@@ -125,6 +133,7 @@ const PROJECTS = [
     subtitle: "Concept art",
     thumb: "images/lucia/thumb.jpg",
     final: "images/lucia/final.jpg",
+    finalHD: "images/lucia/final-hd.jpg",
     process: [
       {
         src: "images/lucia/sketch.jpg"
@@ -137,6 +146,7 @@ const PROJECTS = [
     subtitle: "Concept art",
     thumb: "images/knightmare-neckbreaker/thumb.jpg",
     final: "images/knightmare-neckbreaker/final.jpg",
+    finalHD: "images/knightmare-neckbreaker/final-hd.jpg",
     gallery: [
       { src: "images/knightmare-neckbreaker/knightmare.jpg" },
       { src: "images/knightmare-neckbreaker/neckbreaker.jpg" }
@@ -168,6 +178,7 @@ const PROJECTS = [
     subtitle: { en: "Splash illustration for SMITE", pt: "Ilustração splash para SMITE" },
     thumb: "images/cupid/thumb.jpg",
     final: "images/cupid/final.jpg",
+    finalHD: "images/cupid/final-hd.jpg",
     process: [
       {
         src: "images/cupid/thumbnails.jpg"
@@ -183,6 +194,7 @@ const PROJECTS = [
     subtitle: { en: "Splash illustration for SMITE", pt: "Ilustração splash para SMITE" },
     thumb: "images/freya/thumb.jpg",
     final: "images/freya/final.jpg",
+    finalHD: "images/freya/final-hd.jpg",
     process: [
       {
         src: "images/freya/sketches.jpg",
@@ -233,6 +245,7 @@ const PROJECTS = [
     category: "illustration",
     thumb: "images/ahshala/thumb.jpg",
     final: "images/ahshala/final.jpg",
+    finalHD: "images/ahshala/final-hd.jpg",
     gallery: [
       {
         video: { webm: "images/ahshala/process.webm", mp4: "images/ahshala/process.mp4" },
