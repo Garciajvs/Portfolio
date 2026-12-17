@@ -16,6 +16,17 @@
 // "sections" = blocos extras, cada um com seu próprio título: [{ title: "Concept", images: [...] }].
 const PROJECTS = [
   {
+    id: "miles-and-gank",
+    title: "Miles and Gank",
+    subtitle: { en: "Illustration", pt: "Ilustração" },
+    category: "illustration",
+    thumb: "images/miles-and-gank/thumb.jpg",
+    final: "images/miles-and-gank/spiderman-final.jpg",
+    process: [
+      { src: "images/miles-and-gank/sketch.jpg" }
+    ]
+  },
+  {
     id: "witches-from-drokma",
     title: "Witches from Drokma",
     subtitle: "Concept art",
@@ -23,9 +34,7 @@ const PROJECTS = [
     final: "images/porcelain-doll/owl-witch.jpg",
     finalHD: "images/porcelain-doll/owl-witch-hd.jpg",
     gallery: [
-      {
-        src: "images/porcelain-doll/twin-sisters.jpg"
-      }
+      { src: "images/porcelain-doll/twin-sisters.jpg" }
     ]
   },
   {
@@ -36,15 +45,9 @@ const PROJECTS = [
     final: "images/thales/hunter-v2.jpg",
     finalHD: "images/thales/hunter-hd.jpg",
     gallery: [
-      {
-        src: "images/thales/demon.jpg"
-      },
-      {
-        src: "images/thales/dragon.jpg"
-      },
-      {
-        src: "images/thales/monsters.jpg"
-      }
+      { src: "images/thales/demon.jpg" },
+      { src: "images/thales/dragon.jpg" },
+      { src: "images/thales/monsters.jpg" }
     ]
   },
   {
@@ -80,23 +83,13 @@ const PROJECTS = [
     final: "images/mel/final.jpg",
     finalHD: "images/mel/final-hd.jpg",
     gallery: [
-      {
-        src: "images/mel/backview.jpg"
-      },
-      {
-        src: "images/mel/cinematic.jpg"
-      },
-      {
-        src: "images/mel/baby-apolo.jpg"
-      }
+      { src: "images/mel/backview.jpg" },
+      { src: "images/mel/cinematic.jpg" },
+      { src: "images/mel/baby-apolo.jpg" }
     ],
     process: [
-      {
-        src: "images/mel/color-sketches.jpg"
-      },
-      {
-        src: "images/mel/sketches.jpg"
-      }
+      { src: "images/mel/color-sketches.jpg" },
+      { src: "images/mel/sketches.jpg" }
     ]
   },
   {
@@ -107,12 +100,8 @@ const PROJECTS = [
     final: "images/thor/final.jpg",
     finalHD: "images/thor/final-hd.jpg",
     process: [
-      {
-        src: "images/thor/sketches.jpg"
-      },
-      {
-        src: "images/thor/thumbnails.jpg"
-      }
+      { src: "images/thor/sketches.jpg" },
+      { src: "images/thor/thumbnails.jpg" }
     ]
   },
   {
@@ -136,9 +125,7 @@ const PROJECTS = [
     final: "images/lucia/final.jpg",
     finalHD: "images/lucia/final-hd.jpg",
     process: [
-      {
-        src: "images/lucia/sketch.jpg"
-      }
+      { src: "images/lucia/sketch.jpg" }
     ]
   },
   {
@@ -181,12 +168,8 @@ const PROJECTS = [
     final: "images/cupid/final.jpg",
     finalHD: "images/cupid/final-hd.jpg",
     process: [
-      {
-        src: "images/cupid/thumbnails.jpg"
-      },
-      {
-        src: "images/cupid/line.jpg"
-      }
+      { src: "images/cupid/thumbnails.jpg" },
+      { src: "images/cupid/line.jpg" }
     ]
   },
   {
@@ -197,13 +180,8 @@ const PROJECTS = [
     final: "images/freya/final.jpg",
     finalHD: "images/freya/final-hd.jpg",
     process: [
-      {
-        src: "images/freya/sketches.jpg",
-        narrow: true
-      },
-      {
-        src: "images/freya/thumbnails.jpg"
-      }
+      { src: "images/freya/sketches.jpg", narrow: true },
+      { src: "images/freya/thumbnails.jpg" }
     ]
   },
   {
@@ -213,9 +191,7 @@ const PROJECTS = [
     thumb: "images/jinx/thumb.jpg",
     final: "images/jinx/final.jpg",
     process: [
-      {
-        src: "images/jinx/thumbnails.jpg"
-      },
+      { src: "images/jinx/thumbnails.jpg" },
       {
         video: { webm: "images/jinx/process.webm", mp4: "images/jinx/process.mp4" },
         width: 1200,
@@ -253,22 +229,14 @@ const PROJECTS = [
         width: 1362,
         height: 644
       },
-      {
-        src: "images/ahshala/thumbnails.jpg",
-        size: "fit"
-      }
+      { src: "images/ahshala/thumbnails.jpg", size: "fit" }
     ],
     sections: [
       {
         title: "Concept",
         images: [
-          {
-            src: "images/ahshala/concept.jpg"
-          },
-          {
-            src: "images/ahshala/lineart.jpg",
-            size: "fit"
-          }
+          { src: "images/ahshala/concept.jpg" },
+          { src: "images/ahshala/lineart.jpg", size: "fit" }
         ]
       }
     ]
