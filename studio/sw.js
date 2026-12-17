@@ -1,8 +1,8 @@
 // Service worker: permite instalar o app e abri-lo mesmo sem internet.
 // Sempre tenta a versão mais nova na rede primeiro; sem rede, usa a cópia guardada.
-const CACHE = 'send-to-portfolio-v2';
+const CACHE = 'send-to-portfolio-v3';
 const SHELL = [
-  './', './index.html', './manifest.webmanifest', './css/app.css',
+  './', './index.html', './manifest.json', './css/app.css',
   './js/app.js', './js/util.js', './js/icons.js', './js/db.js', './js/format.js', './js/model.js',
   './js/repo.js', './js/images.js', './js/sortable.js', './js/cropper.js', './js/preview.js', './js/ui.js',
   './icons/icon-192.png', './icons/icon-512.png'

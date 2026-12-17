@@ -156,7 +156,7 @@ fica só no aparelho: nada vai para o GitHub. Bom para experimentar no celular.
 
 | Arquivo | O que faz |
 |---|---|
-| `index.html`, `manifest.webmanifest`, `sw.js`, `icons/` | A casca do app instalável (funciona offline) |
+| `index.html`, `manifest.json`, `sw.js`, `icons/` | A casca do app instalável (funciona offline) |
 | `js/app.js` | Telas, estado e o fluxo de publicar |
 | `js/repo.js` | Conversa com a API do GitHub (um commit por publicação) |
 | `js/format.js` | Lê e escreve o `projects.js` do site sem executar código |
