@@ -16,17 +16,6 @@
 // "sections" = blocos extras, cada um com seu próprio título: [{ title: "Concept", images: [...] }].
 const PROJECTS = [
   {
-    id: "miles-and-gank",
-    title: "Miles and Gank",
-    subtitle: { en: "Illustration", pt: "Ilustração" },
-    category: "illustration",
-    thumb: "images/miles-and-gank/thumb.jpg",
-    final: "images/miles-and-gank/spiderman-final.jpg",
-    process: [
-      { src: "images/miles-and-gank/sketch.jpg" }
-    ]
-  },
-  {
     id: "witches-from-drokma",
     title: "Witches from Drokma",
     subtitle: "Concept art",

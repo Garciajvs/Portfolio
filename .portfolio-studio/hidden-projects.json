@@ -1,0 +1,40 @@
+{
+  "_sobre": "Projetos guardados, mas fora do site. Mantido pelo app Send to Portfolio. \"order\" é a ordem completa (do site e ocultos).",
+  "order": [
+    "miles-and-gank",
+    "witches-from-drokma",
+    "thales",
+    "desert-drifter",
+    "m-kty",
+    "porcelain-doll",
+    "thor",
+    "bjorn",
+    "lucia",
+    "knightmare-neckbreaker",
+    "gentleman-ra",
+    "sir-hannon",
+    "cupid",
+    "freya",
+    "jinx",
+    "tidehunter",
+    "ahshala"
+  ],
+  "projects": [
+    {
+      "id": "miles-and-gank",
+      "title": "Miles and Gank",
+      "subtitle": {
+        "en": "Illustration",
+        "pt": "Ilustração"
+      },
+      "category": "illustration",
+      "thumb": "images/miles-and-gank/thumb.jpg",
+      "final": "images/miles-and-gank/spiderman-final.jpg",
+      "process": [
+        {
+          "src": "images/miles-and-gank/sketch.jpg"
+        }
+      ]
+    }
+  ]
+}
