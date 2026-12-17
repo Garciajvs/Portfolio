@@ -34,8 +34,13 @@ jobs:
           security: loose
           # A conta FTP é criada já apontando para a pasta public_html, então "./" é a pasta do site.
           server-dir: ./
+          # .portfolio-studio = projetos ocultos do app Send to Portfolio (ficam só no GitHub).
+          # studio/.htaccess = se um dia a pasta /studio ganhar senha (feita no cPanel), o deploy não a apaga.
           exclude: |
             **/.git*
             **/.git*/**
             .github/**
             serve.ps1
+            .portfolio-studio/**
+            studio/.htaccess
+            studio/README.md
